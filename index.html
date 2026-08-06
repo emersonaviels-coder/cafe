@@ -7,6 +7,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
+
   body {
     font-family: Arial, Helvetica, sans-serif;
     background:#faf6f0;
@@ -15,30 +16,66 @@
   }
   a { text-decoration:none; color:inherit; }
 
+ 
   header {
-    background:#3b2a1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 28px;
+    background-color:#7a4f37;
     color:#fff;
-    padding:18px 24px;
-    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:999;
   }
-  header h1 { font-size:1.6rem; }
+  header .logo {
+    font-size:28px;
+    font-weight:900;
+  }
+  header nav {
+    display:flex;
+    gap:18px;
+    font-size:17px;
+  }
+  header nav a {
+    color:#fff;
+    transition:color .2s;
+  }
+  header nav a:hover {
+    color:#e6d9c8;
+  }
 
+ 
   .hero {
-    background:#4a3524;
+    width:100%;
+    padding:60px 20px;
+    background-color:#8c5a2a;
     color:#fff;
     text-align:center;
-    padding:70px 20px;
   }
-  .hero h2 { font-size:2.2rem; margin-bottom:14px; }
-  .hero p { color:#e6d9c8; max-width:480px; margin:0 auto; }
+  .hero h2 {
+    font-size:48px;
+    margin-bottom:15px;
+  }
+  .hero p {
+    font-size:22px;
+    max-width:900px;
+    margin:0 auto;
+  }
 
-  section { padding:50px 20px; max-width:900px; margin:0 auto; }
+  
+  section {
+    padding:50px 20px;
+    max-width:900px;
+    margin:0 auto;
+  }
   section h2 {
     text-align:center;
     font-size:1.7rem;
     margin-bottom:30px;
   }
 
+  
   .menu-list {
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -63,11 +100,14 @@
   .coffee p { font-size:0.85rem; color:#7a6a5a; margin-bottom:6px; }
   .coffee .price { font-weight:bold; color:#8a5c33; }
 
+
   .about { background:#f2e9dc; }
   .about p { text-align:center; max-width:650px; margin:0 auto; }
 
+ 
   .contact { text-align:center; }
 
+  
   footer {
     background:#3b2a1e;
     color:#e6d9c8;
@@ -79,77 +119,24 @@
   @media(max-width:600px){
     .menu-list { grid-template-columns:1fr; }
     .hero h2 { font-size:1.7rem; }
-  }
-
- 
-  header { position:relative; }
-  .menu-toggle-btn {
-    position:absolute;
-    top:50%;
-    right:20px;
-    transform:translateY(-50%);
-    background:none;
-    border:none;
-    padding:6px;
-    cursor:pointer;
-  }
-  .menu-toggle-btn span {
-    display:block;
-    width:26px;
-    height:3px;
-    background:#fff;
-    margin:5px 0;
-    border-radius:2px;
-  }
-  #sideMenu {
-    background:#3b2a1e;
-    color:#e6d9c8;
-    width:260px;
-  }
-  #sideMenu .offcanvas-header {
-    border-bottom:1px solid rgba(255,255,255,0.15);
-  }
-  #sideMenu .offcanvas-title {
-    font-family: Arial, Helvetica, sans-serif;
-    color:#fff;
-    font-size:1.2rem;
-  }
-  #sideMenu .btn-close {
-    filter: invert(1) grayscale(100%) brightness(200%);
-  }
-  #sideMenu .side-links {
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    padding:10px 0;
-  }
-  #sideMenu .side-links a {
-    color:#e6d9c8;
-    padding:12px 8px;
-    border-radius:6px;
-    font-size:1.05rem;
-    transition:background .2s, color .2s;
-  }
-  #sideMenu .side-links a:hover {
-    background:rgba(255,255,255,0.08);
-    color:#dcb98c;
+    header { flex-direction:column; gap:10px; padding:14px; }
   }
 </style>
 </head>
 <body>
 
-<header style="display: flex; justify-content: space-between; align-items: center; padding: 4px 28px; background-color: #7A4F37; color: white; position: sticky; top: 0; z-index: 999;">
-  <div style="font-size: 28px; font-weight: 900;">Café Origen</div>
-  <div style="font-size: 17px; display: flex; gap: 18px;">
-    <a href="#menu" style="color: white; text-decoration: none;">Menú</a>
-    <a href="#Inicio" style="color: white; text-decoration: none;">Inicio</a>
-    <a href="#nosotros" style="color: white; text-decoration: none;">Nosotros</a>
-  </div>
+<header>
+  <div class="logo">Café Origen</div>
+  <nav>
+    <a href="#menu">Menú</a>
+    <a href="#Inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
 </header>
 
-<div id="Inicio" class="hero" style="width: 100%; margin: 0; padding: 60px 20px; background-color: #8c5a2a; color: white; text-align: center;">
-  <h2 style="font-size: 48px; margin: 0 0 15px 0;">Buen café, hecho con calma</h2>
-  <p style="font-size: 22px; max-width: 900px; margin: 0 auto;">Granos de origen, tostado propio y un espacio cómodo para disfrutar tu taza.</p>
+<div id="Inicio" class="hero">
+  <h2>Buen café, hecho con calma</h2>
+  <p>Granos de origen, tostado propio y un espacio cómodo para disfrutar tu taza.</p>
 </div>
 
 <section id="menu">
@@ -157,7 +144,7 @@
   <div class="menu-list">
 
     <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=200&q=80">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=200&q=80" alt="Café Caliente">
       <div>
         <h3>Café Caliente</h3>
         <p>Preparado con granos tostados.</p>
@@ -166,7 +153,7 @@
     </div>
 
     <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=200&q=80">
+      <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=200&q=80" alt="Espresso">
       <div>
         <h3>Espresso</h3>
         <p>Un shot servido en taza pequeña.</p>
@@ -175,7 +162,7 @@
     </div>
 
     <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1572449043416-55f4685c9bb7?auto=format&fit=crop&w=200&q=80">
+      <img src="https://images.unsplash.com/photo-1572449043416-55f4685c9bb7?auto=format&fit=crop&w=200&q=80" alt="Capuchino">
       <div>
         <h3>Capuchino</h3>
         <p>Espresso con leche vaporizada.</p>
@@ -184,7 +171,7 @@
     </div>
 
     <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=80">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=80" alt="Latte de Caramelo">
       <div>
         <h3>Latte de Caramelo</h3>
         <p>Café, leche y jarabe de caramelo.</p>
@@ -193,7 +180,7 @@
     </div>
 
     <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=200&q=80">
+      <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=200&q=80" alt="Macchiato">
       <div>
         <h3>Macchiato</h3>
         <p>Espresso con un toque de espuma.</p>
@@ -202,7 +189,7 @@
     </div>
 
     <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=200&q=80">
+      <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=200&q=80" alt="Café Helado">
       <div>
         <h3>Café Helado</h3>
         <p>Café frío con hielo y leche.</p>
@@ -213,12 +200,12 @@
   </div>
 </section>
 
-<section id="nosotros" class="about" >
+<section id="nosotros" class="about">
   <h2>Sobre nosotros</h2>
   <p>Café Origen nació de la idea de servir un café honesto: granos seleccionados de fincas locales, tostados en pequeños lotes y preparados con cuidado, taza por taza.</p>
 </section>
 
-<section  id="contact" class="contact" >
+<section id="contact" class="contact">
   <h2>Visítanos</h2>
   <p>Sacacoyo</p>
   <p>Lunes a sábado: 7:00 am – 7:00 pm</p>
