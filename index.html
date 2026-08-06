@@ -1,221 +1,320 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Café Origen</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Café Origen</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        background:
+          radial-gradient(circle at 20% 15%, rgba(255,255,255,0.06), transparent 40%),
+          radial-gradient(circle at 85% 80%, rgba(0,0,0,0.25), transparent 45%),
+          linear-gradient(160deg, #6b4326 0%, #4a2f1c 60%, #2f1d11 100%);
+        color: #fff;
+      }
+      .navbar {
+        background: rgba(43, 26, 15, 0.85) !important;
+        backdrop-filter: blur(10px);
+      }
+      .navbar-brand {
+        color: #f5ead9 !important;
+      }
+      main {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .page {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.03);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease,
+          visibility 0.7s;
+        pointer-events: none;
+      }
+      .page.active {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+      .content {
+        max-width: 700px;
+        text-align: center;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 6vw, 4.5rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #f5ead9;
+      }
+      p {
+        font-size: 1.15rem;
+        opacity: 0.9;
+        color: #e6d9c8;
+      }
+      .nav-link {
+        cursor: pointer;
+        transition: 0.3s;
+        color: #e6d9c8 !important;
+      }
+      .nav-link.active {
+        font-weight: bold;
+        color: #d9a066 !important;
+      }
+      .btn-cafe {
+        background: #d9a066;
+        border: none;
+        color: #2f1d11;
+        font-weight: bold;
+      }
+      .btn-cafe:hover {
+        background: #c98a4d;
+        color: #2f1d11;
+      }
 
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-    background:#faf6f0;
-    color:#3b2a1e;
-    line-height:1.6;
-  }
-  a { text-decoration:none; color:inherit; }
+      #page-menu .content {
+        max-width: 920px;
+        max-height: 82vh;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      .menu-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        text-align: left;
+        margin-top: 1.5rem;
+      }
+      .coffee {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: rgba(255,255,255,0.08);
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+      .coffee img {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .coffee h3 { font-size: 0.98rem; margin-bottom: 2px; color:#f5ead9; }
+      .coffee p { font-size: 0.8rem; color: #d8c7b3; margin-bottom: 4px; opacity:1; }
+      .coffee .price { font-weight: bold; color: #d9a066; font-size: 0.95rem; }
 
- 
-  header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 28px;
-    background-color:#7a4f37;
-    color:#fff;
-    position:sticky;
-    top:0;
-    z-index:999;
-  }
-  header .logo {
-    font-size:28px;
-    font-weight:900;
-  }
-  header nav {
-    display:flex;
-    gap:18px;
-    font-size:17px;
-  }
-  header nav a {
-    color:#fff;
-    transition:color .2s;
-  }
-  header nav a:hover {
-    color:#e6d9c8;
-  }
-
- 
-  .hero {
-    width:100%;
-    padding:60px 20px;
-    background-color:#8c5a2a;
-    color:#fff;
-    text-align:center;
-  }
-  .hero h2 {
-    font-size:48px;
-    margin-bottom:15px;
-  }
-  .hero p {
-    font-size:22px;
-    max-width:900px;
-    margin:0 auto;
-  }
-
-  
-  section {
-    padding:50px 20px;
-    max-width:900px;
-    margin:0 auto;
-  }
-  section h2 {
-    text-align:center;
-    font-size:1.7rem;
-    margin-bottom:30px;
-  }
-
-  
-  .menu-list {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:25px;
-  }
-  .coffee {
-    display:flex;
-    align-items:center;
-    gap:16px;
-    background:#fff;
-    padding:14px;
-    border-radius:8px;
-    border:1px solid #eadfce;
-  }
-  .coffee img {
-    width:80px;
-    height:80px;
-    border-radius:50%;
-    object-fit:cover;
-  }
-  .coffee h3 { font-size:1.05rem; margin-bottom:4px; }
-  .coffee p { font-size:0.85rem; color:#7a6a5a; margin-bottom:6px; }
-  .coffee .price { font-weight:bold; color:#8a5c33; }
-
-
-  .about { background:#f2e9dc; }
-  .about p { text-align:center; max-width:650px; margin:0 auto; }
-
- 
-  .contact { text-align:center; }
-
-  
-  footer {
-    background:#3b2a1e;
-    color:#e6d9c8;
-    text-align:center;
-    padding:18px;
-    font-size:0.85rem;
-  }
-
-  @media(max-width:600px){
-    .menu-list { grid-template-columns:1fr; }
-    .hero h2 { font-size:1.7rem; }
-    header { flex-direction:column; gap:10px; padding:14px; }
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo">Café Origen</div>
-  <nav>
-    <a href="#menu">Menú</a>
-    <a href="#Inicio">Inicio</a>
-    <a href="#nosotros">Nosotros</a>
-  </nav>
-</header>
-
-<div id="Inicio" class="hero">
-  <h2>Buen café, hecho con calma</h2>
-  <p>Granos de origen, tostado propio y un espacio cómodo para disfrutar tu taza.</p>
-</div>
-
-<section id="menu">
-  <h2>Nuestro menú</h2>
-  <div class="menu-list">
-
-    <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=200&q=80" alt="Café Caliente">
-      <div>
-        <h3>Café Caliente</h3>
-        <p>Preparado con granos tostados.</p>
-        <div class="price">$2.25</div>
+      @media (max-width: 700px) {
+        .menu-list { grid-template-columns: 1fr; }
+        #page-menu .content { max-height: 74vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold">Café Origen</a>
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" data-page="0">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-page="1">Menú</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-page="2">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-page="3">Contacto</a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </nav>
 
-    <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=200&q=80" alt="Espresso">
-      <div>
-        <h3>Espresso</h3>
-        <p>Un shot servido en taza pequeña.</p>
-        <div class="price">$2.50</div>
-      </div>
-    </div>
+    <main>
+      <section class="page active" id="page-inicio">
+        <div class="content">
+          <h1>Buen café, hecho con calma</h1>
+          <p>Granos de origen, tostado propio y un espacio cómodo para disfrutar tu taza.</p>
+          <button class="btn btn-cafe btn-lg mt-3" onclick="show(1)">Ver el menú</button>
+        </div>
+      </section>
 
-    <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1572449043416-55f4685c9bb7?auto=format&fit=crop&w=200&q=80" alt="Capuchino">
-      <div>
-        <h3>Capuchino</h3>
-        <p>Espresso con leche vaporizada.</p>
-        <div class="price">$3.00</div>
-      </div>
-    </div>
+      <section class="page" id="page-menu">
+        <div class="content">
+          <h1 style="font-size: 2.4rem;">Nuestro menú</h1>
+          <div class="menu-list">
 
-    <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=80" alt="Latte de Caramelo">
-      <div>
-        <h3>Latte de Caramelo</h3>
-        <p>Café, leche y jarabe de caramelo.</p>
-        <div class="price">$3.50</div>
-      </div>
-    </div>
+            <div class="coffee">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=200&q=80" alt="Café Caliente">
+              <div>
+                <h3>Café Caliente</h3>
+                <p>Preparado con granos tostados.</p>
+                <div class="price">$2.25</div>
+              </div>
+            </div>
 
-    <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=200&q=80" alt="Macchiato">
-      <div>
-        <h3>Macchiato</h3>
-        <p>Espresso con un toque de espuma.</p>
-        <div class="price">$3.25</div>
-      </div>
-    </div>
+            <div class="coffee">
+              <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=200&q=80" alt="Espresso">
+              <div>
+                <h3>Espresso</h3>
+                <p>Un shot servido en taza pequeña.</p>
+                <div class="price">$2.50</div>
+              </div>
+            </div>
 
-    <div class="coffee">
-      <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=200&q=80" alt="Café Helado">
-      <div>
-        <h3>Café Helado</h3>
-        <p>Café frío con hielo y leche.</p>
-        <div class="price">$3.00</div>
-      </div>
-    </div>
+            <div class="coffee">
+              <img src="https://images.unsplash.com/photo-1572449043416-55f4685c9bb7?auto=format&fit=crop&w=200&q=80" alt="Capuchino">
+              <div>
+                <h3>Capuchino</h3>
+                <p>Espresso con leche vaporizada.</p>
+                <div class="price">$3.00</div>
+              </div>
+            </div>
 
-  </div>
-</section>
+            <div class="coffee">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=80" alt="Latte de Caramelo">
+              <div>
+                <h3>Latte de Caramelo</h3>
+                <p>Café, leche y jarabe de caramelo.</p>
+                <div class="price">$3.50</div>
+              </div>
+            </div>
 
-<section id="nosotros" class="about">
-  <h2>Sobre nosotros</h2>
-  <p>Café Origen nació de la idea de servir un café honesto: granos seleccionados de fincas locales, tostados en pequeños lotes y preparados con cuidado, taza por taza.</p>
-</section>
+            <div class="coffee">
+              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=200&q=80" alt="Macchiato">
+              <div>
+                <h3>Macchiato</h3>
+                <p>Espresso con un toque de espuma.</p>
+                <div class="price">$3.25</div>
+              </div>
+            </div>
 
-<section id="contact" class="contact">
-  <h2>Visítanos</h2>
-  <p>Sacacoyo</p>
-  <p>Lunes a sábado: 7:00 am – 7:00 pm</p>
-  <p>Tel. +503 7000 0000</p>
-</section>
+            <div class="coffee">
+              <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=200&q=80" alt="Café Helado">
+              <div>
+                <h3>Café Helado</h3>
+                <p>Café frío con hielo y leche.</p>
+                <div class="price">$3.00</div>
+              </div>
+            </div>
 
-<footer>
-  © 2026 Café Origen
-</footer>
+          </div>
+        </div>
+      </section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+      <section class="page" id="page-nosotros">
+        <div class="content">
+          <h1>Nosotros</h1>
+          <p>Café Origen nació de la idea de servir un café honesto: granos seleccionados de fincas locales, tostados en pequeños lotes y preparados con cuidado, taza por taza.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-contacto">
+        <div class="content">
+          <h1>Visítanos</h1>
+          <p>Sacacoyo<br>Lunes a sábado: 7:00 am – 7:00 pm<br>Tel. +503 7000 0000</p>
+          <button class="btn btn-cafe mt-3">Escríbenos</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const pages = [...document.querySelectorAll(".page")];
+      const links = [...document.querySelectorAll(".nav-link")];
+
+      let current = 0;
+      let busy = false;
+      let touchStart = 0;
+
+      function show(index) {
+        if (index < 0 || index >= pages.length) return;
+        if (index === current) return;
+        if (busy) return;
+
+        busy = true;
+
+        pages[current].classList.remove("active");
+        links[current].classList.remove("active");
+
+        current = index;
+
+        pages[current].classList.add("active");
+        links[current].classList.add("active");
+
+        setTimeout(() => {
+          busy = false;
+        }, 700);
+      }
+
+      function next() {
+        show(current + 1);
+      }
+
+      function prev() {
+        show(current - 1);
+      }
+
+      window.addEventListener(
+        "wheel",
+        (e) => {
+          if (busy) return;
+          if (e.deltaY > 40) next();
+          if (e.deltaY < -40) prev();
+        },
+        { passive: true },
+      );
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") next();
+        if (e.key === "ArrowUp") prev();
+      });
+
+      window.addEventListener("touchstart", (e) => {
+        touchStart = e.touches[0].clientY;
+      });
+
+      window.addEventListener("touchend", (e) => {
+        const end = e.changedTouches[0].clientY;
+        const diff = touchStart - end;
+        if (Math.abs(diff) < 50) return;
+        if (diff > 0) next();
+        else prev();
+      });
+
+      links.forEach((link, i) => {
+        link.onclick = () => show(i);
+      });
+    </script>
+  </body>
 </html>
